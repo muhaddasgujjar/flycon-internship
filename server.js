@@ -15,10 +15,53 @@ const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.NODE_ENV === "production" ? { rejectUnauthorized: false } : false,
+});
 
 const UPLOADS_DIR = path.join(__dirname, "uploads");
 if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+
+async function initDatabase() {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS submissions (
+      id SERIAL PRIMARY KEY,
+      app_id VARCHAR(50) UNIQUE NOT NULL,
+      first_name VARCHAR(100) NOT NULL,
+      last_name VARCHAR(100) NOT NULL,
+      email VARCHAR(255) NOT NULL,
+      phone VARCHAR(50),
+      domain VARCHAR(100) NOT NULL,
+      university VARCHAR(255),
+      linkedin VARCHAR(500),
+      portfolio VARCHAR(500),
+      message TEXT,
+      resume_file VARCHAR(500),
+      resume_original_name VARCHAR(500),
+      submitted_at TIMESTAMP DEFAULT NOW()
+    );
+    CREATE TABLE IF NOT EXISTS admin_users (
+      id SERIAL PRIMARY KEY,
+      username VARCHAR(100) UNIQUE NOT NULL,
+      password_hash VARCHAR(255) NOT NULL,
+      created_at TIMESTAMP DEFAULT NOW()
+    );
+  `);
+
+  const adminUser = process.env.ADMIN_USERNAME;
+  const adminPass = process.env.ADMIN_PASSWORD;
+  if (adminUser && adminPass) {
+    const existing = await pool.query("SELECT id FROM admin_users WHERE username = $1", [adminUser]);
+    if (existing.rows.length === 0) {
+      const hash = await bcrypt.hash(adminPass, 12);
+      await pool.query("INSERT INTO admin_users (username, password_hash) VALUES ($1, $2)", [adminUser, hash]);
+      console.log(`  ✓ Admin user "${adminUser}" created.`);
+    }
+  }
+}
+
+initDatabase().catch((err) => console.error("DB init error:", err));
 
 // ---------- Middleware ----------
 app.use(express.json());
