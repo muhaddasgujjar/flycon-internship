@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Login · Flycon AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+<link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+
+  <div class="glow glow-teal"></div>
+  <div class="glow glow-pink"></div>
+
+  <main class="login-wrap">
+    <div class="glass-card login-card">
+      <div class="brand login-brand">
+        <span class="brand-mark"></span>
+        <span class="brand-name">Flycon<span class="brand-accent">AI</span></span>
+      </div>
+      <h2>Admin Access</h2>
+      <p class="login-sub">Sign in to view internship applications.</p>
+
+      <form id="loginForm" class="app-form">
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" required />
+        </div>
+        <p class="form-error" id="loginError"></p>
+        <button type="submit" class="btn-liquid" id="loginBtn"><span>Log in</span></button>
+      </form>
+
+      <a href="/" class="back-link">← Back to application form</a>
+    </div>
+  </main>
+
+  <script src="/admin/admin-login.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flycon AI — Summer Internship Application</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- Video background -->
+  <div class="video-bg" id="videoBg">
+    <video autoplay muted loop playsinline id="bgVideo">
+      <!-- Aap apna video link yahan daalein -->
+      <!-- <source src="YOUR_VIDEO_URL_HERE" type="video/mp4"> -->
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <!-- Ambient glow orbs -->
+  <div class="glow glow-teal"></div>
+  <div class="glow glow-pink"></div>
+  <div class="grain"></div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-name">Flycon<span class="brand-accent">AI</span></span>
+      </div>
+      <div class="nav-badge">
+        <span class="dot-pulse"></span>
+        Summer Internship · Applications Open
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">6 Domains. 1 Month. Real Work.</p>
+      <h1>Build your summer.<br />Launch with <span class="grad-text">Flycon AI</span>.</h1>
+      <p class="hero-sub">
+        Join our one-month internship program across UI/UX, Frontend, Backend, AI and Machine Learning —
+        ship real features, work with a real team, and walk away with a real portfolio.
+      </p>
+
+      <div class="orbit-deco" aria-hidden="true">
+        <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+          <g class="orbit-lines" stroke="rgba(255,255,255,0.14)" stroke-width="1" fill="none">
+            <line x1="180" y1="110" x2="40" y2="40"></line>
+            <line x1="180" y1="110" x2="40" y2="180"></line>
+            <line x1="180" y1="110" x2="320" y2="40"></line>
+            <line x1="180" y1="110" x2="320" y2="180"></line>
+            <line x1="180" y1="110" x2="180" y2="20"></line>
+          </g>
+          <g class="orbit-nodes" fill="rgba(255,255,255,0.55)">
+            <circle cx="40" cy="40" r="4"></circle>
+            <circle cx="40" cy="180" r="4"></circle>
+            <circle cx="320" cy="40" r="4"></circle>
+            <circle cx="320" cy="180" r="4"></circle>
+            <circle cx="180" cy="20" r="4"></circle>
+          </g>
+          <rect x="155" y="85" width="50" height="50" rx="10" class="orbit-core" />
+        </svg>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <div class="glass-card" id="formCard">
+
+        <!-- ===================== FORM VIEW ===================== -->
+        <form id="internshipForm" class="app-form" novalidate>
+          <div class="card-head">
+            <h2>Internship Application</h2>
+            <p>Fields marked <span class="req">*</span> are required.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="firstName">First name <span class="req">*</span></label>
+              <input type="text" id="firstName" name="firstName" placeholder="Ayesha" required />
+            </div>
+            <div class="field">
+              <label for="lastName">Last name <span class="req">*</span></label>
+              <input type="text" id="lastName" name="lastName" placeholder="Khan" required />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Email address <span class="req">*</span></label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+92 3xx xxxxxxx" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="university">University / Institution</label>
+            <input type="text" id="university" name="university" placeholder="Lahore Garrison University" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="linkedin">LinkedIn profile</label>
+              <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/you" />
+            </div>
+            <div class="field">
+              <label for="portfolio">Portfolio / GitHub</label>
+              <input type="url" id="portfolio" name="portfolio" placeholder="https://github.com/you" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Choose your domain <span class="req">*</span></label>
+            <div class="chip-group" id="domainChips" role="radiogroup" aria-label="Internship domain">
+              <button type="button" class="chip" data-domain="UI/UX Designing">UI / UX Designing</button>
+              <button type="button" class="chip" data-domain="Frontend Development">Frontend Development</button>
+              <button type="button" class="chip" data-domain="Backend Development">Backend Development</button>
+              <button type="button" class="chip" data-domain="Artificial Intelligence">Artificial Intelligence</button>
+              <button type="button" class="chip" data-domain="Machine Learning">Machine Learning</button>
+            </div>
+            <input type="hidden" id="domain" name="domain" required />
+          </div>
+
+          <div class="field">
+            <label for="message">Why do you want to join Flycon AI?</label>
+            <textarea id="message" name="message" rows="3" placeholder="A couple of lines about you, your projects, or what excites you about this domain."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="resume">Upload resume (PDF / DOC / DOCX, max 5MB) <span class="req">*</span></label>
+            <label class="file-drop" id="fileDrop" for="resume">
+              <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required />
+              <span class="file-drop-icon">↑</span>
+              <span class="file-drop-text" id="fileDropText">Click to upload, or drag your file here</span>
+            </label>
+          </div>
+
+          <p class="form-error" id="formError"></p>
+
+          <button type="submit" class="btn-liquid" id="submitBtn">
+            <span>Submit Application</span>
+          </button>
+        </form>
+
+        <!-- ===================== SUCCESS VIEW ===================== -->
+        <div class="success-view" id="successView" hidden>
+          <div class="success-check">
+            <svg viewBox="0 0 52 52">
+              <circle class="check-circle" cx="26" cy="26" r="24" fill="none"/>
+              <path class="check-mark" fill="none" d="M14 27l7 7 16-16"/>
+            </svg>
+          </div>
+          <h2>Application submitted</h2>
+          <p>Thanks for applying to Flycon AI — our team will review your profile and reach out by email if you're shortlisted.</p>
+          <button type="button" class="btn-ghost" id="resetBtn">Submit another response</button>
+        </div>
+
+      </div>
+
+      <p class="footer-note">© 2026 Flycon AI · Summer Internship Program</p>
+    </section>
+  </main>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>

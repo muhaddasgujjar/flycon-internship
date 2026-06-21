@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard · Flycon AI Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+<link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+
+  <div class="glow glow-teal"></div>
+  <div class="glow glow-pink"></div>
+
+  <div class="dash-wrap">
+    <div class="dash-header">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-name">Flycon<span class="brand-accent">AI</span></span>
+        <span style="color:var(--text-faint); font-weight:400; font-size:14px; margin-left:6px;">/ Admin</span>
+      </div>
+      <div class="dash-actions">
+        <a href="/admin/download-excel" class="btn-small primary">⬇ Download Excel</a>
+        <button id="refreshBtn" class="btn-small">↻ Refresh</button>
+        <button id="logoutBtn" class="btn-small danger">Log out</button>
+      </div>
+    </div>
+
+    <div class="stat-row" id="statRow">
+      <div class="stat-card"><div class="num" id="statTotal">0</div><div class="label">Total applications</div></div>
+      <div class="stat-card"><div class="num" id="statUiux">0</div><div class="label">UI / UX Designing</div></div>
+      <div class="stat-card"><div class="num" id="statFrontend">0</div><div class="label">Frontend Development</div></div>
+      <div class="stat-card"><div class="num" id="statBackend">0</div><div class="label">Backend Development</div></div>
+      <div class="stat-card"><div class="num" id="statAi">0</div><div class="label">AI</div></div>
+      <div class="stat-card"><div class="num" id="statMl">0</div><div class="label">Machine Learning</div></div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-toolbar">
+        <input type="text" id="searchInput" placeholder="Search by name or email…" />
+        <select id="domainFilter">
+          <option value="">All domains</option>
+          <option value="UI/UX Designing">UI / UX Designing</option>
+          <option value="Frontend Development">Frontend Development</option>
+          <option value="Backend Development">Backend Development</option>
+          <option value="Artificial Intelligence">Artificial Intelligence</option>
+          <option value="Machine Learning">Machine Learning</option>
+        </select>
+      </div>
+      <div class="table-scroll">
+        <table id="dataTable">
+          <thead>
+            <tr>
+              <th>Applicant</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Domain</th>
+              <th>University</th>
+              <th>Links</th>
+              <th>Resume</th>
+              <th>Submitted</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState" hidden>No applications yet.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat Bot Panel -->
+  <button class="chat-toggle" id="chatToggle" title="AI CV Evaluator" aria-label="Open AI CV Evaluator">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/></svg>
+  </button>
+
+  <div class="chat-panel" id="chatPanel" hidden>
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <div class="chat-header-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#04211a" stroke-width="2.5"><path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M6 10a2 2 0 0 0-2 2v2a8 8 0 0 0 16 0v-2a2 2 0 0 0-2-2"/></svg>
+        </div>
+        <div class="chat-header-info">
+          <h3>CV Evaluator</h3>
+          <span><span class="status-dot"></span> Powered by Groq AI</span>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button class="chat-header-btn" id="chatClearBtn" title="Clear chat">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M5 6v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6"/></svg>
+        </button>
+        <button class="chat-header-btn close-btn" id="chatClose" title="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="chat-applicant-bar">
+      <label>Evaluating applicant</label>
+      <select id="chatApplicant">
+        <option value="">General — No applicant selected</option>
+      </select>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg-wrapper bot" style="opacity:1;transform:none;">
+        <div class="chat-avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M6 10a2 2 0 0 0-2 2v2a8 8 0 0 0 16 0v-2a2 2 0 0 0-2-2"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg>
+        </div>
+        <div class="chat-bubble bot">
+          <p class="chat-para">Welcome! I'm your <strong>AI CV Evaluator</strong>. Select an applicant above to evaluate their profile, or ask me general hiring questions.</p>
+          <p class="chat-para">I can rate candidates, compare profiles, suggest interview questions, and identify red flags.</p>
+          <div class="chat-time">Ready</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-suggestions" id="chatSuggestions">
+      <button class="chat-suggestion-chip" data-msg="Rate this candidate's overall profile">Rate profile</button>
+      <button class="chat-suggestion-chip" data-msg="What are this candidate's strengths and weaknesses?">Strengths/Weaknesses</button>
+      <button class="chat-suggestion-chip" data-msg="Suggest 5 interview questions for this candidate">Interview Qs</button>
+      <button class="chat-suggestion-chip" data-msg="Should we shortlist this candidate? Give a recommendation.">Shortlist?</button>
+    </div>
+
+    <div class="chat-input-area">
+      <form class="chat-input-form" id="chatForm">
+        <div class="chat-input-wrapper">
+          <textarea id="chatInput" placeholder="Ask about a candidate..." autocomplete="off" rows="1" maxlength="500"></textarea>
+          <span class="chat-char-count" id="chatCharCount"></span>
+        </div>
+        <button type="submit" class="chat-send-btn" id="chatSendBtn" title="Send message">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/admin/admin-dashboard.js"></script>
+  <script src="/admin/admin-chat.js"></script>
+</body>
+</html>
