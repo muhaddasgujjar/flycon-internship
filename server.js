@@ -9,10 +9,14 @@ const bcrypt = require("bcrypt");
 const { Pool } = require("pg");
 const XLSX = require("xlsx");
 const Groq = require("groq-sdk");
+const rateLimit = require("express-rate-limit");
+const helmet = require("helmet");
 
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 const app = express();
+
+app.use(helmet({ contentSecurityPolicy: false }));
 const PORT = process.env.PORT || 3000;
 
 const pool = new Pool({
@@ -54,7 +58,7 @@ async function initDatabase() {
   if (adminUser && adminPass) {
     const existing = await pool.query("SELECT id FROM admin_users WHERE username = $1", [adminUser]);
     if (existing.rows.length === 0) {
-      const hash = await bcrypt.hash(adminPass, 12);
+      const hash = await bcrypt.hash(adminPass, 14);
       await pool.query("INSERT INTO admin_users (username, password_hash) VALUES ($1, $2)", [adminUser, hash]);
       console.log(`  ✓ Admin user "${adminUser}" created.`);
     }
@@ -165,7 +169,15 @@ app.post("/api/submit", upload.single("resume"), async (req, res) => {
 
 // ================= ADMIN AUTH =================
 
-app.post("/admin/login", async (req, res) => {
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: { error: "Too many login attempts. Try again after 15 minutes." },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+app.post("/admin/login", loginLimiter, async (req, res) => {
   try {
     const { username, password } = req.body;
     if (!username || !password) {

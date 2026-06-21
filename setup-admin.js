@@ -13,7 +13,7 @@ async function setup() {
     process.exit(1);
   }
 
-  const hash = await bcrypt.hash(password, 12);
+  const hash = await bcrypt.hash(password, 14);
 
   await pool.query(
     `INSERT INTO admin_users (username, password_hash)
